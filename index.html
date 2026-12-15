@@ -102,10 +102,37 @@
 
         /* Hero Section - Compact, horizontal */
         .hero {
+            position: relative;
             margin-top: 0;
             padding: 0.7rem 5%;
             background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-green) 100%);
             text-align: center;
+        }
+
+        /* Small "Follow us on Facebook" box, pinned to the top-right
+           corner of the hero section on wider screens. On narrower
+           screens there's no sensible "corner" to pin it to, so it
+           drops into the normal page flow instead, centered below the
+           hero text. */
+        .fb-top-box {
+            position: absolute;
+            top: 10px;
+            right: 5%;
+            z-index: 5;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 4px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+            line-height: 0;
+        }
+
+        @media (max-width: 900px) {
+            .fb-top-box {
+                position: static;
+                display: flex;
+                justify-content: center;
+                margin: 0.8rem auto 0;
+            }
         }
 
         .hero-content {
@@ -443,6 +470,12 @@
     </style>
 </head>
 <body>
+    <!-- Facebook SDK, needed for the "Latest from Facebook" box further down
+         the page. If you ever remove that box, you can delete this div and
+         the script tag below it too. -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script>
+
     <nav>
         <div class="nav-container">
             <ul class="nav-links">
@@ -451,6 +484,7 @@
                 <li><a href="rates.html">Rates</a></li>
                 <li><a href="ielts.html">IELTS</a></li>
                 <li><a href="policies.html">Policies</a></li>
+                <li><a href="resources.html">Resources</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="reviews.html">Reviews</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -466,6 +500,7 @@
             <li><a href="rates.html">Rates</a></li>
             <li><a href="ielts.html">IELTS</a></li>
             <li><a href="policies.html">Policies</a></li>
+            <li><a href="resources.html">Resources</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="reviews.html">Reviews</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -491,6 +526,22 @@
                     <img src="images/karoka-hero-logo.png" alt="Karoka Full Logo" class="hero-logo">
                     <div class="hero-text">
                         <h1 class="hero-title">English Tutoring<br>and<br>Educational Consultancy Services</h1>
+                    </div>
+                </div>
+
+                <div class="fb-top-box">
+                    <div class="fb-page"
+                         data-href="https://facebook.com/KarokaSARLU"
+                         data-tabs="timeline"
+                         data-width="220"
+                         data-height="300"
+                         data-small-header="true"
+                         data-adapt-container-width="false"
+                         data-hide-cover="true"
+                         data-show-facepile="false">
+                        <blockquote cite="https://facebook.com/KarokaSARLU" class="fb-xfbml-parse-ignore">
+                            <a href="https://facebook.com/KarokaSARLU">Karoka English Tutoring and Educational Consultancy Services</a>
+                        </blockquote>
                     </div>
                 </div>
             </section>
