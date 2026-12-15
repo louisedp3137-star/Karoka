@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free English learning resources, grammar tips, documents and useful websites from Karoka English Tutoring and Educational Consultancy Services in Fort Dauphin, Madagascar.">
+    <meta name="google-site-verification" content="Paxu4Ess_Q7zDIwkUjvpyHaviU3aJD0Gi-UEmPVtNpw" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GKXH7PEL0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1GKXH7PEL0');
+    </script>
+    <title>Resources | Karoka English Tutoring and Educational Consultancy Services</title>
+    <link rel="canonical" href="https://www.karokasarlu.com/resources.html">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon-192.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Aptos:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+
+        html { font-size: 118%; }
+        body {
+            font-family: 'Aptos', sans-serif;
+            color: var(--charcoal);
+            line-height: 1.4;
+            background-image:
+                url('images/karoka-logo-tile.png'),
+                url('images/karoka-logo-tile.png'),
+                linear-gradient(180deg, #3D63B8 0%, #1E7A4C 100%);
+            background-repeat: repeat, repeat, no-repeat;
+            background-size: 120px 120px, 120px 120px, cover;
+            background-position: 0 0, 60px 60px, center;
+            background-attachment: scroll, scroll, scroll;
+            padding-bottom: 200px;
+        }
+
+        .main-content { margin-top: 64px; padding: 1rem 5%; }
+        .container { max-width: 1300px; margin: 0 auto; }
+        .page-title {
+            display: table;
+            margin: 0 auto 0.5rem;
+            background: var(--white);
+            padding: 0.6rem 2.6rem;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--charcoal);
+            text-align: center;
+        }
+
+        .subtitle-box {
+            display: table;
+            margin: 0 auto 1.8rem;
+            background: var(--white);
+            color: var(--charcoal);
+            padding: 0.5rem 1.6rem;
+            border-radius: 50px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* ============================================================
+           FOLDERS -- how this page works, and how to add to it:
+
+           This page starts on a "choose a folder" screen (3 folder
+           cards below). Clicking a folder hides that screen and shows
+           just that folder's own panel further down the page instead
+           -- the same click-to-expand pattern as the Rates page.
+
+           HOW TO ADD A NEW ITEM INSIDE AN EXISTING FOLDER:
+           1. Find that folder's <div class="folder-display" id="...">
+              block further down this file.
+           2. For an infographic/image: copy a whole commented-out
+              "RESOURCE CARD" block (image thumbnail, opens full-size
+              when clicked) and fill in your own image filename +
+              caption. Upload the image itself into the "images"
+              folder in the repo first.
+           3. For a document or website link: copy a whole commented-out
+              "LINK CARD" block instead (icon + text, links straight
+              out to a URL or an uploaded document) and fill in your
+              own icon, text and link. For a document (PDF/Word file),
+              upload it into the "files" folder in the repo and point
+              the href at files/your-file-name.pdf.
+           4. Delete that folder's "empty state" message once it has
+              its first item.
+
+           HOW TO ADD A WHOLE NEW FOLDER:
+           1. Copy one whole <div class="folder-card" onclick="showFolder('...')">
+              block from the "folder selector" section below, give it
+              a new unique id (e.g. 'listening-practice'), a new icon
+              and a new name.
+           2. Copy one whole <div class="folder-display" id="...">
+              block, give it the SAME id you just chose, and a matching
+              <h2> title + icon.
+           3. That's it -- the existing showFolder()/backToFolders()
+              script works automatically for any folder you add, with
+              no script changes needed.
+           ============================================================ */
+
+        #folderSelector { margin-top: 20px; }
+
+        .folders-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .folder-card {
+            position: relative;
+            background: var(--brand-blue-light);
+            border-radius: 20px;
+            padding: 1.8rem 1rem 1.3rem;
+            box-shadow: 0 5px 16px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid var(--brand-blue-dark);
+            text-align: center;
+            margin-top: 24px;
+            flex: 0 1 240px;
+            max-width: 260px;
+        }
+
+        .folder-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+        }
+
+        .folder-card-header {
+            position: absolute;
+            top: -24px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .folder-icon-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+            border: 3px solid var(--white);
+        }
+
+        .folder-name {
+            margin-top: 1.6rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        /* Folder contents panel -- same show/hide + fade-in pattern as
+           the Rates page's .rates-display. */
+        .folder-display {
+            display: none;
+            background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-green) 100%);
+            border-radius: 24px;
+            border: 3px solid var(--brand-green-dark);
+            padding: 1.3rem 1.6rem 1.6rem;
+            color: var(--charcoal);
+            animation: fadeIn 0.4s ease;
+            margin-top: 20px;
+        }
+
+        .folder-display.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .folder-display h2 {
+            color: var(--charcoal);
+            margin-bottom: 0.3rem;
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: white;
+            color: var(--charcoal);
+            padding: 0.4rem 1.3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.7rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.82rem;
+            font-family: 'Aptos', sans-serif;
+        }
+
+        .back-button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        /* Image/infographic cards, used inside a folder's panel */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.3rem;
+        }
+
+        .resource-card {
+            display: block;
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: var(--charcoal);
+            transition: transform 0.15s ease;
+        }
+
+        .resource-card:hover { transform: translateY(-4px); }
+
+        .resource-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .resource-caption {
+            padding: 0.8rem 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        /* Document/website link cards, used inside a folder's panel */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-width: 600px;
+            margin: 1.3rem auto 0;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            background: var(--white);
+            border-radius: 14px;
+            padding: 0.9rem 1.2rem;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 600;
+            transition: transform 0.15s ease;
+        }
+
+        .link-card:hover { transform: translateY(-3px); }
+        .link-card .link-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+        .resources-empty {
+            display: table;
+            margin: 1.5rem auto 0.5rem;
+            background: rgba(255,255,255,0.6);
+            padding: 1.1rem 1.8rem;
+            border-radius: 18px;
+            font-size: 1rem;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        @media (max-width: 968px) {
+            .resources-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-toggle { display: block; }
+            .page-title { font-size: 1.5rem; padding: 0.5rem 1.6rem; }
+            .resources-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            body { padding-bottom: 370px; }
+        }
+
+        footer { padding: 0.4rem 5%; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo-container">
+                <img src="images/karoka-logo.png" alt="Karoka Logo" class="logo-img">
+                <span style="font-size:1.5rem; font-weight:700; color:var(--brand-blue); letter-spacing:0.05em;">KAROKA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="rates.html">Rates</a></li>
+                <li><a href="ielts.html">IELTS</a></li>
+                <li><a href="policies.html">Policies</a></li>
+                <li><a href="resources.html" class="active">Resources</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">☰</button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="rates.html">Rates</a></li>
+            <li><a href="ielts.html">IELTS</a></li>
+            <li><a href="policies.html">Policies</a></li>
+            <li><a href="resources.html" class="active">Resources</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <h1 class="page-title">Resources</h1>
+            <p class="subtitle-box" id="resourcesSubtitle">Select a folder to browse</p>
+
+            <div id="folderSelector">
+                <div class="folders-grid">
+                    <div class="folder-card" onclick="showFolder('grammar-tips')">
+                        <div class="folder-card-header">
+                            <div class="folder-icon-badge">📝</div>
+                        </div>
+                        <p class="folder-name">English Grammar Tips</p>
+                    </div>
+
+                    <div class="folder-card" onclick="showFolder('useful-documents')">
+                        <div class="folder-card-header">
+                            <div class="folder-icon-badge">📄</div>
+                        </div>
+                        <p class="folder-name">Useful Documents</p>
+                    </div>
+
+                    <div class="folder-card" onclick="showFolder('useful-websites')">
+                        <div class="folder-card-header">
+                            <div class="folder-icon-badge">🔗</div>
+                        </div>
+                        <p class="folder-name">Useful Websites</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== FOLDER: English Grammar Tips ===================== -->
+            <div class="folder-display" id="grammar-tips">
+                <h2>📝 English Grammar Tips</h2>
+
+                <div class="resources-grid">
+
+                    <!-- RESOURCE CARD (copy this block to add a new infographic) -->
+                    <!--
+                    <a class="resource-card" href="images/resource-example.jpg" target="_blank" rel="noopener">
+                        <img src="images/resource-example.jpg" alt="Describe the infographic here">
+                        <p class="resource-caption">Short title for this infographic</p>
+                    </a>
+                    -->
+                    <!-- END RESOURCE CARD -->
+
+                </div>
+
+                <p class="resources-empty">Grammar tip infographics are added here regularly &mdash; check back soon, or follow Karoka on Facebook and LinkedIn to see them as they're posted.</p>
+
+                <div style="text-align:center;">
+                    <button class="back-button" onclick="backToFolders()">&larr; Back to Resources</button>
+                </div>
+            </div>
+
+            <!-- ===================== FOLDER: Useful Documents ===================== -->
+            <div class="folder-display" id="useful-documents">
+                <h2>📄 Useful Documents</h2>
+
+                <div class="links-list">
+
+                    <!-- LINK CARD (copy this block to add a document) -->
+                    <!--
+                    <a class="link-card" href="files/your-file-name.pdf" target="_blank" rel="noopener">
+                        <span class="link-icon">📄</span>
+                        <span>Name of the document</span>
+                    </a>
+                    -->
+                    <!-- END LINK CARD -->
+
+                </div>
+
+                <p class="resources-empty">Useful documents will be added here soon.</p>
+
+                <div style="text-align:center;">
+                    <button class="back-button" onclick="backToFolders()">&larr; Back to Resources</button>
+                </div>
+            </div>
+
+            <!-- ===================== FOLDER: Useful Websites ===================== -->
+            <div class="folder-display" id="useful-websites">
+                <h2>🔗 Useful Websites</h2>
+
+                <div class="links-list">
+
+                    <!-- LINK CARD (copy this block to add a website) -->
+                    <!--
+                    <a class="link-card" href="https://example.com" target="_blank" rel="noopener">
+                        <span class="link-icon">🔗</span>
+                        <span>Name of the website</span>
+                    </a>
+                    -->
+                    <!-- END LINK CARD -->
+
+                </div>
+
+                <p class="resources-empty">Recommended websites for English learners will be added here soon.</p>
+
+                <div style="text-align:center;">
+                    <button class="back-button" onclick="backToFolders()">&larr; Back to Resources</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="bottom-bar-stack">
+        <div class="reviews-bar" id="reviewsWidget">
+            <div class="reviews-bar-inner">
+                <span class="reviews-mark">&ldquo;</span>
+                <div class="reviews-slides">
+                    <blockquote class="review-slide active">
+                        <p class="review-text">Louise is an amazing English teacher! Really professional, she knows how to adapt her course content to your specific needs. Don't miss this opportunity to learn 🙂</p>
+                        <cite class="review-author">Manue Bricquot &mdash; June 2026</cite>
+                    </blockquote>
+                    <blockquote class="review-slide">
+                        <p class="review-text">I also recommend Louise as an English teacher. She is professional, attentive, and an excellent educator.</p>
+                        <cite class="review-author">Mylene &mdash; June 2026</cite>
+                    </blockquote>
+                    <blockquote class="review-slide">
+                        <p class="review-text">Louise has done a wonderful job with private lessons for our 7-year-old, who started terrified of learning English about 3 months ago and now looks forward to Louise's arrival and never wants her to leave ❤️❤️❤️</p>
+                        <cite class="review-author">Brett Massoud &mdash; June 2026</cite>
+                    </blockquote>
+                    <blockquote class="review-slide">
+                        <p class="review-text">Louise has been working with a few of our teachers and she is excellent at diagnosing and addressing grammatical challenges! The best English instruction in town, by someone who also has a deep understanding of pedagogy. ⭐️⭐️⭐️⭐️⭐️</p>
+                        <cite class="review-author">Alison Rakotomalala &mdash; June 2026</cite>
+                    </blockquote>
+                    <blockquote class="review-slide">
+                        <p class="review-text">The pronunciation and intonation were what I enjoyed the most, along with the wide variety of vocabulary.</p>
+                        <cite class="review-author">Paul Mahatoky, Responsible Mica Initiative &mdash; May 2026</cite>
+                    </blockquote>
+                </div>
+                <div class="reviews-dots">
+                    <button class="review-dot active" onclick="showReview(0)" aria-label="Show review 1"></button>
+                    <button class="review-dot" onclick="showReview(1)" aria-label="Show review 2"></button>
+                    <button class="review-dot" onclick="showReview(2)" aria-label="Show review 3"></button>
+                    <button class="review-dot" onclick="showReview(3)" aria-label="Show review 4"></button>
+                    <button class="review-dot" onclick="showReview(4)" aria-label="Show review 5"></button>
+                </div>
+            </div>
+            <button class="reviews-close" onclick="closeReviews()" aria-label="Close reviews">&times;</button>
+        </div>
+        <footer>
+            <p class="footer-text">© 2026 Karoka SARLU | Stat no: 85493 53 2025 0 00087 | NIF No: 3019127147</p>
+            <p class="footer-text" style="margin-top: 0.3rem;">Karoka English Tutoring and Educational Consultancy Services | Fort Dauphin, Madagascar</p>
+        </footer>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        function showFolder(folderId) {
+            document.getElementById('folderSelector').style.display = 'none';
+            document.getElementById('resourcesSubtitle').style.display = 'none';
+
+            document.querySelectorAll('.folder-display').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            document.getElementById(folderId).classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToFolders() {
+            document.getElementById('folderSelector').style.display = 'block';
+            document.getElementById('resourcesSubtitle').style.display = 'table';
+
+            document.querySelectorAll('.folder-display').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
