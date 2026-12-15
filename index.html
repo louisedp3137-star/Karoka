@@ -116,10 +116,11 @@
            hero text. */
         .fb-top-box {
             position: absolute;
-            top: 10px;
+            top: 50%;
+            transform: translateY(-50%);
             right: 5%;
             z-index: 5;
-            width: 280px;
+            width: 300px;
             background: var(--white);
             border-radius: 12px;
             padding: 8px;
@@ -138,9 +139,34 @@
 
         .fb-top-box .fb-embed-wrap { line-height: 0; }
 
+        /* Small IELTS poster box, mirroring .fb-top-box on the opposite
+           corner of the hero section. Same size and vertical centring
+           as the Facebook box, so the two balance each other. */
+        .ielts-top-box {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 5%;
+            z-index: 5;
+            width: 300px;
+            display: block;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+            line-height: 0;
+        }
+
+        .ielts-top-box img {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
         @media (max-width: 900px) {
-            .fb-top-box {
+            .fb-top-box, .ielts-top-box {
                 position: static;
+                transform: none;
                 margin: 0.8rem auto 0;
             }
         }
@@ -532,6 +558,10 @@
             </div>
 
             <section class="hero">
+                <a class="ielts-top-box" href="ielts.html">
+                    <img src="images/ielts-poster-prioritising.png" alt="Now prioritising IELTS clients &mdash; see our IELTS page">
+                </a>
+
                 <div class="hero-content">
                     <img src="images/karoka-hero-logo.png" alt="Karoka Full Logo" class="hero-logo">
                     <div class="hero-text">
@@ -545,7 +575,7 @@
                     <div class="fb-page"
                          data-href="https://facebook.com/KarokaSARLU"
                          data-tabs="timeline"
-                         data-width="264"
+                         data-width="284"
                          data-height="320"
                          data-small-header="false"
                          data-adapt-container-width="false"
