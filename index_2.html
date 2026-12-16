@@ -109,11 +109,21 @@
             text-align: center;
         }
 
-        /* Small "Follow us on Facebook" box, pinned to the top-right
-           corner of the hero section on wider screens. On narrower
-           screens there's no sensible "corner" to pin it to, so it
-           drops into the normal page flow instead, centered below the
-           hero text. */
+        /* Small "latest post" box, pinned to the top-right corner of the
+           hero section on wider screens -- a STATIC image (a screenshot
+           of your latest Facebook post), the same width/style as the
+           IELTS box on the opposite corner. We tried a live Facebook
+           embed here a few times, but it kept breaking (cluttered
+           header, a broken Follow button, then a tiny/garbled preview)
+           because of how browsers block Facebook's widget -- a static
+           image is far more reliable.
+
+           TO UPDATE: take a screenshot/crop of your latest Facebook
+           post, save it as images/facebook-latest-post.png (same
+           filename each time, so you don't need to touch the HTML),
+           and upload it alongside this page. On narrower screens there's
+           no sensible "corner" to pin this box to, so it drops into the
+           normal page flow instead, centered below the hero text. */
         .fb-top-box {
             position: absolute;
             top: 50%;
@@ -121,23 +131,36 @@
             right: 5%;
             z-index: 5;
             width: 300px;
+            display: block;
             background: var(--white);
             border-radius: 12px;
             padding: 8px;
             box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+            line-height: 0;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .fb-top-box:hover { transform: translateY(-50%) scale(1.02); }
+
+        .fb-top-box img {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
         }
 
         .fb-follow-label {
             display: block;
-            font-weight: 700;
-            font-size: 0.82rem;
             text-align: center;
+            font-weight: 700;
+            font-size: 0.85rem;
             color: var(--charcoal);
-            line-height: 1.3;
-            margin-bottom: 0.4rem;
+            text-decoration: none;
+            margin-top: 6px;
+            line-height: normal;
         }
 
-        .fb-top-box .fb-embed-wrap { line-height: 0; }
+        .fb-follow-label:hover { text-decoration: underline; }
 
         /* Small IELTS poster box, mirroring .fb-top-box on the opposite
            corner of the hero section. Same size and vertical centring
@@ -506,12 +529,6 @@
     </style>
 </head>
 <body>
-    <!-- Facebook SDK, needed for the "Latest from Facebook" box further down
-         the page. If you ever remove that box, you can delete this div and
-         the script tag below it too. -->
-    <div id="fb-root"></div>
-    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script>
-
     <nav>
         <div class="nav-container">
             <ul class="nav-links">
@@ -569,23 +586,16 @@
                     </div>
                 </div>
 
+                <!-- "Latest Facebook post" box -- a static image, not a
+                     live embed (see the CSS comment above .fb-top-box for
+                     why). To update it: screenshot/crop your latest post,
+                     save it as images/facebook-latest-post.png, and
+                     upload it. -->
                 <div class="fb-top-box">
-                    <span class="fb-follow-label">📘 Follow us on Facebook for updates and English tips</span>
-                    <div class="fb-embed-wrap">
-                    <div class="fb-page"
-                         data-href="https://facebook.com/KarokaSARLU"
-                         data-tabs="timeline"
-                         data-width="284"
-                         data-height="320"
-                         data-small-header="false"
-                         data-adapt-container-width="false"
-                         data-hide-cover="true"
-                         data-show-facepile="false">
-                        <blockquote cite="https://facebook.com/KarokaSARLU" class="fb-xfbml-parse-ignore">
-                            <a href="https://facebook.com/KarokaSARLU">Karoka English Tutoring and Educational Consultancy Services</a>
-                        </blockquote>
-                    </div>
-                    </div>
+                    <a href="https://facebook.com/KarokaSARLU" target="_blank" rel="noopener">
+                        <img src="images/facebook-latest-post.png" alt="Our latest post on Facebook">
+                    </a>
+                    <a class="fb-follow-label" href="https://facebook.com/KarokaSARLU" target="_blank" rel="noopener">Click here to see our Facebook page and follow us</a>
                 </div>
             </section>
 
